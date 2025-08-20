@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoApply.AI | Dashboard</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="navbar">
+    <h2>AutoApply.AI</h2>
+    <div class="nav-right">
+      <span id="greeting"></span>
+      <button id="darkToggle">🌙</button>
+      <button id="editProfileBtn">👤 Account</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome-box">
+      <h1>Welcome, <span id="username">Saloni</span> 👋</h1>
+      <p>Let’s land your dream job, automatically!</p>
+    </section>
+
+    <section class="job-section">
+      <h2>🔥 Trending Jobs</h2>
+      <div id="jobList"></div> <!-- This is where job cards will be injected -->
+    </section>
+
+    <section class="smart-apply">
+      <h2>💡 Ready to Apply Smarter?</h2>
+      <p>Use AutoApply.AI to automate 100+ applications across Internshala, Naukri & more!</p>
+      <button class="start-btn">Start Applying</button>
+    </section>
+  </main>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Edit Your Profile</h2>
+      <form id="profileForm" class="profile-form" enctype="multipart/form-data">
+        <div class="avatar-section">
+          <label for="avatarUpload">Profile Picture</label>
+          <input type="file" id="avatarUpload" accept="image/*" hidden />
+          <div class="avatar-wrapper" onclick="document.getElementById('avatarUpload').click()">
+            <img id="avatarPreview" src="Meself.jpg" alt="Avatar" />
+            <p class="upload-text">Click to change</p>
+          </div>
+        </div>
+
+        <label for="editName">Full Name</label>
+        <input type="text" id="editName" name="fullName" placeholder="John Doe" />
+
+        <label for="resumeUpload">Upload Resume</label>
+        <input type="file" id="resumeUpload" name="resume" accept=".pdf,.docx" />
+        <p id="resumeFileName">No file selected</p>
+
+        <button type="submit" class="save-btn">💾 Save Changes</button>
+        <button type="button" id="logoutBtn" class="logout-btn">🔓 Logout</button>
+        <div id="jobSection"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
